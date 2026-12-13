@@ -1,0 +1,62 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { MathfieldElement } from 'mathlive';
+  let { onvalue, onsubmit, onclear }: { onvalue: (value: string, latex: string) => void; onsubmit: () => void; onclear: () => void } = $props();
+  let host: HTMLDivElement;
+  let empty = $state(true);
+  let field: MathfieldElement | undefined;
+  let toLatex: ((value: string) => string) | undefined;
+  function sync() {
+    empty = !field?.value;
+    const ascii = field?.getValue('ascii-math') ?? '';
+    onvalue(ascii.replace(/\s+/g, '').replace(/arcsin/g, 'asin').replace(/arccos/g, 'acos').replace(/arctan/g, 'atan').replace(/\|([^|]+)\|/g, 'abs($1)'), field?.value ?? '');
+  }
+  export function focus() { field?.focus(); }
+  export function insert(value: string) {
+    if (!field) return;
+    const templates: Record<string, string> = {
+      Re: '\\Re(#?)', Im: '\\Im(#?)', arg: '\\arg(#?)',
+      sinh: '\\sinh(#?)', cosh: '\\cosh(#?)',
+      'n-th root': '\\sqrt[#?]{#?}', 'log base b': '\\log_{#?}(#?)',
+      sum: '\\sum_{n=#?}^{#?}\\left(#?\\right)', prod: '\\prod_{n=#?}^{#?}\\left(#?\\right)', '/': '\\frac{#@}{#?}', '÷': '\\frac{#@}{#?}', '×': '\\times', '−': '-', '^2': '^{2}', '^': '^{#?}', 'sqrt(': '\\sqrt{#?}', 'abs(': '\\left|#?\\right|', 'π': '\\pi', 'sin(': '\\sin(#?)', 'cos(': '\\cos(#?)', 'tan(': '\\tan(#?)', 'asin(': '\\arcsin(#?)', 'acos(': '\\arccos(#?)', 'atan(': '\\arctan(#?)', 'ln(': '\\ln(#?)', 'log(': '\\log(#?)', 'Ans': '\\operatorname{Ans}' };
+    field.focus();
+    field.insert(templates[value] ?? value, { format: 'latex', selectionMode: templates[value]?.includes('#?') ? 'placeholder' : 'after' });
+    sync();
+  }
+  export function setValue(value: string) { if (field && toLatex) { field.value = toLatex(value); field.executeCommand('moveToMathfieldEnd'); sync(); field.focus(); } }
+  export function clear() { if (field) { field.value = ''; sync(); field.focus(); } }
+  export function backspace() { field?.executeCommand('deleteBackward'); sync(); focus(); }
+  onMount(() => {
+    let disposed = false;
+    void import('mathlive').then(({ MathfieldElement, convertAsciiMathToLatex }) => {
+      if (disposed) return;
+      MathfieldElement.fontsDirectory = '/mathlive/fonts';
+      MathfieldElement.soundsDirectory = null;
+      toLatex = convertAsciiMathToLatex;
+      field = new MathfieldElement();
+      field.id = 'expression';
+      field.setAttribute('aria-label', 'Expression');
+      field.mathVirtualKeyboardPolicy = 'manual';
+      field.addEventListener('input', sync);
+      field.addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); onsubmit(); }
+        else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onclear(); }
+      });
+      host.append(field);
+    });
+    return () => { disposed = true; field?.remove(); };
+  });
+</script>
+
+<div class="math-input" bind:this={host}>
+  {#if empty}<span class="placeholder" aria-hidden="true">Enter an expression</span>{/if}
+</div>
+
+<style>
+  .math-input { position: relative; min-height: 64px; padding: 4px 0; cursor: text; }
+  .math-input :global(math-field), .math-input :global(math-field::part(container)), .math-input :global(math-field::part(content)) { cursor: text; }
+  .placeholder { position: absolute; z-index: 1; top: 32px; left: 22px; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; pointer-events: none; user-select: none; }
+  .math-input :global(math-field) { display: block; width: 100%; min-height: 56px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); font-size: 1.25rem; --caret-color: var(--accent); --selection-background-color: var(--line); --contains-highlight-background-color: var(--surface); }
+  .math-input :global(math-field:focus-within) { border-color: var(--accent); outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+  .math-input :global(math-field::part(virtual-keyboard-toggle)), .math-input :global(math-field::part(menu-toggle)) { display: none; }
+</style>
