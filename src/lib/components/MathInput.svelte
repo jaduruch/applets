@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
   import type { MathfieldElement } from 'mathlive';
   let { onvalue, onsubmit, onclear }: { onvalue: (value: string, latex: string) => void; onsubmit: () => void; onclear: () => void } = $props();
@@ -31,7 +31,7 @@
     let disposed = false;
     void import('mathlive').then(({ MathfieldElement, convertAsciiMathToLatex }) => {
       if (disposed) return;
-      MathfieldElement.fontsDirectory = `${base}/mathlive/fonts`;
+      MathfieldElement.fontsDirectory = `${resolve('/')}mathlive/fonts`;
       MathfieldElement.soundsDirectory = null;
       toLatex = convertAsciiMathToLatex;
       field = new MathfieldElement();
