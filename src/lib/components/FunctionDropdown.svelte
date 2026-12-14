@@ -3,6 +3,33 @@
   let open = $state(false);
   let trigger: HTMLButtonElement;
   let menu: HTMLDivElement;
+  function fitMenu() {
+    const calculator = trigger.closest('.calculator');
+    if (!calculator) return;
+    const control = trigger.getBoundingClientRect();
+    const bounds = calculator.getBoundingClientRect();
+    const top = control.bottom + 6;
+    const height = Math.max(0, Math.min(bounds.bottom - 24, window.innerHeight - 12) - top);
+    menu.style.top = `${top}px`;
+    menu.style.left = `${control.left}px`;
+    menu.style.width = `${control.width}px`;
+    menu.style.maxHeight = `${height}px`;
+  }
+  $effect(() => {
+    if (!open) return;
+    fitMenu();
+    const observer = new ResizeObserver(fitMenu);
+    observer.observe(trigger);
+    const calculator = trigger.closest('.calculator');
+    if (calculator) observer.observe(calculator);
+    window.addEventListener('resize', fitMenu);
+    window.addEventListener('scroll', fitMenu, true);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fitMenu);
+      window.removeEventListener('scroll', fitMenu, true);
+    };
+  });
   function navigate(event: KeyboardEvent) {
     const buttons = Array.from(menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
@@ -26,7 +53,7 @@
     <span><span class="symbol">ƒ</span> Functions</span><svg class:open width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
   </button>
   <div id="function-menu" class="menu" bind:this={menu} popover="auto" role="menu" aria-label="Scientific functions" tabindex="-1" onkeydown={navigate}
-    ontoggle={event => { open = (event as ToggleEvent).newState === 'open'; if (open) requestAnimationFrame(() => menu.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()); }}>
+    ontoggle={event => { open = (event as ToggleEvent).newState === 'open'; if (open) { fitMenu(); requestAnimationFrame(() => menu.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus({ preventScroll: true })); } }}>
     <div class="menu-header" role="presentation"><span>Scientific functions</span><span class="hint">esc to close</span></div>
     {#each groups as group, index}
       <div class="group" role="group" aria-labelledby={`function-group-${index}`}>
@@ -38,13 +65,13 @@
 </div>
 
 <style>
-  .function-dropdown { position: relative; anchor-name: --functions; }
+  .function-dropdown { position: relative; }
   .trigger { width: 100%; min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--raised); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .85rem; }
   .trigger > span { display: flex; align-items: center; gap: 10px; }
   .symbol { color: var(--accent); font-size: 1.2rem; line-height: 1; }
   .trigger:hover, .trigger[aria-expanded='true'] { border-color: var(--accent); }
   svg.open { transform: rotate(180deg); }
-  .menu { position: fixed; position-anchor: --functions; inset: auto; top: anchor(bottom); left: anchor(left); width: min(460px, calc(100vw - 40px)); max-height: min(440px, 65dvh); margin: 6px 0 0; padding: 14px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text); box-shadow: 0 12px 36px #0003; position-try-fallbacks: flip-block, flip-inline; }
+  .menu { position: fixed; inset: auto; box-sizing: border-box; margin: 0; padding: 14px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text); box-shadow: 0 12px 36px #0003; overscroll-behavior: contain; }
   .menu-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; padding: 0 2px 12px; border-bottom: 1px solid var(--line); }
   .hint { font-size: .65rem; color: var(--muted); }
   .group + .group { margin-top: 12px; }
@@ -55,5 +82,4 @@
   small { display: block; color: var(--muted); font-size: .6rem; }
   small:empty { display: none; }
   .items button:hover, .items button:focus-visible { border-color: var(--accent); background: var(--bg); }
-  @supports not (top: anchor(bottom)) { .menu { inset: 50% auto auto 50%; transform: translate(-50%, -50%); margin: 0; } }
 </style>
