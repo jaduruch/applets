@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { onMount } from 'svelte';
   import type { MathfieldElement } from 'mathlive';
   let { latex, label = 'Exact result' }: { latex: string; label?: string } = $props();
@@ -9,7 +10,7 @@
     let disposed = false;
     void import('mathlive').then(({ MathfieldElement }) => {
       if (disposed) return;
-      MathfieldElement.fontsDirectory = '/mathlive/fonts';
+      MathfieldElement.fontsDirectory = `${base}/mathlive/fonts`;
       const element = new MathfieldElement();
       element.readOnly = true;
       element.tabIndex = -1;

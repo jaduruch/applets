@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { onMount, untrack } from 'svelte';
   import FunctionDropdown from '#lib/components/FunctionDropdown.svelte';
   import MathResult from '#lib/components/MathResult.svelte';
@@ -80,7 +81,7 @@
 
 <svelte:head><title>Scientific calculator · Jana Ruch</title><meta name="description" content="A scientific calculator with trigonometry, logarithms, powers, factorials, parentheses, and degree and radian modes." /></svelte:head>
 <main class="calculator-page">
-  <nav><a href="/">← All projects</a><ThemeToggle /></nav>
+  <nav><a href={`${base}/`}>← All projects</a><ThemeToggle /></nav>
   <header><span class="eyebrow">A little space for big ideas</span><h1>Scientific calculator.</h1><p>From everyday arithmetic to your next equation.</p></header>
   <div class="layout">
     <section class="calculator" aria-label="Scientific calculator">

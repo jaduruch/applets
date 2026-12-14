@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { onDestroy, onMount } from 'svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RangeSlider from '#lib/components/RangeSlider.svelte';
@@ -74,7 +75,7 @@
 </script>
 <svelte:head><title>Bubble Sort</title></svelte:head>
 <div class="page-shell visualisation">
-  <header class="topbar"><a class="back-link" href="/">Home</a><ThemeToggle /></header>
+  <header class="topbar"><a class="back-link" href={`${base}/`}>Home</a><ThemeToggle /></header>
   <main>
     <section class="intro">
       <h1>Bubble sort</h1>

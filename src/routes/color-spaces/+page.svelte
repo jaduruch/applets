@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import ColorSpace from '#lib/components/ColorSpace.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 </script>
 
 <svelte:head><title>Color spaces in 3D · RGB, HSL & OKLCH</title><meta name="description" content="Erkunde RGB als Würfel sowie HSL und OKLCH in Cylindrical coordinates. Drehe die 3D-Modelle und mische deine eigene Farbe." /></svelte:head>
 <main class="color-page">
-  <nav><a href="/">← All projects</a><ThemeToggle /></nav>
+  <nav><a href={`${base}/`}>← All projects</a><ThemeToggle /></nav>
   <header><span class="kicker">An interactive color lab</span><h1>Color has dimension.</h1><p>Three color spaces, three perspectives. Rotate the models and use the sliders to discover how coordinates become color.</p></header>
   <div class="models">{#each ['RGB', 'HSL', 'OKLCH'] as model}<ColorSpace model={model as 'RGB' | 'HSL' | 'OKLCH'} />{/each}</div>
   <footer>The points sample each coordinate space. The outlined point marks your selection. <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noreferrer">More about color models ↗</a></footer>
