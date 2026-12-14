@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
 export type IconName = 'atom' | 'led' | 'circuit' | 'github' | 'instagram' | 'tiktok' | 'globe' | 'sun' | 'moon' | 'monitor' | 'pin';
 export type ExternalUrl = `https://${string}`;
@@ -36,7 +36,7 @@ export const projects: Project[] = [
 ];
 export function projectLinks(project: Project) {
   return [
-    { label: 'Visualisation', url: project.pageUrl ? `${base}${project.pageUrl}/` as `/${string}` : undefined, icon: 'led' as IconName },
+    { label: 'Visualisation', url: project.pageUrl ? resolve(project.pageUrl as Parameters<typeof resolve>[0]) as `/${string}` : undefined, icon: 'led' as IconName },
     { label: 'Website', url: project.websiteUrl, icon: 'globe' as IconName },
     { label: 'Interactive demo', url: project.demoUrl, icon: 'led' as IconName },
     { label: 'Source code', url: project.githubUrl, icon: 'github' as IconName }
