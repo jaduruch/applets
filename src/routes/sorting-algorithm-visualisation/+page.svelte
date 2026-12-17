@@ -3,7 +3,6 @@
   import { onDestroy, onMount } from 'svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RangeSlider from '#lib/components/RangeSlider.svelte';
-  import LedTheory from '#lib/components/LedTheory.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
   const initialValues = Array<number>(10).fill(0);
   let values = $state([...initialValues]);
@@ -75,12 +74,11 @@
 </script>
 <svelte:head><title>Bubble Sort</title></svelte:head>
 <div class="page-shell visualisation">
-  <header class="topbar"><a class="back-link" href={resolve('/')}>Home</a><ThemeToggle /></header>
+  <header class="topbar"><a class="back-link" href={resolve('/led-sorting-algorithms')}>← LED Sorting Algorithms</a><ThemeToggle /></header>
   <main>
     <section class="intro">
       <h1>Bubble sort</h1>
-      <div class="theory-top"><LedTheory /></div>
-      <p>Light up ten RGB LEDs with random hue values, then watch bubble sort arrange them into a colour spectrum.</p>
+      <p>Compare neighbouring LEDs and swap them when their hue values are out of order. Watch larger values move towards the end of the strip.</p>
     </section>
     <section class="sorting-panel" aria-label="Interactive bubble sort visualisation">
       <div class="leds" role="img" aria-label={!illuminated ? 'Ten LEDs, switched off.' : `LED hue values in degrees: ${values.join(', ')}. ${done ? 'Sorted.' : `Current pair: ${values[index]}, ${values[index + 1]}.`}`}>
@@ -103,6 +101,7 @@
       <p class="stats">Comparisons: {comparisons} <span>Swaps: {swaps}</span></p>
       <p class="status" role="status" aria-live={running ? 'off' : 'polite'}>{status}</p>
     </section>
+    <section class="explanation"><h2>How it works</h2><ol><li>Start at the beginning of the strip and compare two neighbouring hue values.</li><li>If the left value is larger, swap the two LEDs. Otherwise, keep their order.</li><li>Move to the next pair. At the end of each pass, the largest remaining value has reached its final position.</li><li>Repeat with the unsorted part. Stop when a pass makes no swaps or all positions are sorted.</li></ol></section>
     <a class="build-link" href="https://github.com/jaduruch/sorting_algorithm" target="_blank" rel="noopener noreferrer" aria-label="Build your own with Arduino & addressable LEDs (GitHub, opens in a new tab)"><Icon name="github" size={18} />Build your own with Arduino &amp; addressable LEDs</a>
   </main>
 </div>
@@ -132,7 +131,10 @@
   .stats { margin-top: 18px; font-size: .8125rem; font-variant-numeric: tabular-nums; }
   .stats span { margin-left: 20px; }
   .status { margin-top: 10px; min-height: 3.2em; color: var(--muted); font-size: .875rem; }
-  .theory-top { margin-top: 16px; }
+  .explanation { margin-top:28px; }
+  .explanation h2 { font-size:1rem; }
+  .explanation ol { padding-left:20px; margin:12px 0 0; color:var(--muted); font-size:.875rem; }
+  .explanation li + li { margin-top:8px; }
   .build-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; padding: 8px 0; font-size: .875rem; color: var(--accent); text-decoration: underline; }
   .build-link:hover { color: var(--text); }
   @media(max-width: 600px) {

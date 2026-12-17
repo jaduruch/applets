@@ -6,17 +6,17 @@
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   const visibleProjects = projects.filter((project) => project.visible !== false).sort((a, b) => a.order - b.order);
   const groups = [
-    { id: 'current', title: 'Current projects', projects: visibleProjects.filter((project) => project.category === 'current') },
-    { id: 'other', title: 'Other projects', projects: visibleProjects.filter((project) => project.category !== 'current') }
+    { id: 'current', title: 'New applets', projects: visibleProjects.filter((project) => project.category === 'current') },
+    { id: 'other', title: 'Explore applets', projects: visibleProjects.filter((project) => project.category !== 'current') }
   ];
 </script>
-<svelte:head><title>Jana Ruch portfolio</title></svelte:head>
-<a class="skip-link" href="#projects">Skip to projects</a>
+<svelte:head><title>Interactive applets · Mathematics, science & computing</title></svelte:head>
+<a class="skip-link" href="#applets">Skip to applets</a>
 <div class="page-shell" id="top">
   <header class="topbar"><ThemeToggle /></header>
   <main>
     <Profile />
-    <div id="projects">
+    <div id="applets">
       {#each groups as group}
         {#if group.projects.length}
           <section class="project-section" aria-labelledby={`${group.id}-heading`}>

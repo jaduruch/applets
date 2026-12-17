@@ -100,9 +100,9 @@
   onDestroy(stop);
 </script>
 
-<svelte:head><title>Matrix playground · Jana Ruch</title><meta name="description" content="Explore 2×2 and 3×3 matrices, transformed grids, powers and rotations in an interactive linear algebra playground." /></svelte:head>
+<svelte:head><title>Matrix playground · Interactive applets</title><meta name="description" content="Explore 2×2 and 3×3 matrices, transformed grids, powers and rotations in an interactive linear algebra playground." /></svelte:head>
 <main class="playground">
-  <nav><a href={resolve('/')}>← All projects</a><ThemeToggle /></nav>
+  <nav><a href={resolve('/')}>← All applets</a><ThemeToggle /></nav>
   <header><div><span class="eyebrow">Linear algebra, made visible</span><h1>Matrix playground.</h1></div><div class="header-actions"><div class="dimension-switch" role="group" aria-label="Graph dimension"><button class:active={dimension===2} aria-pressed={dimension===2} onclick={() => dimension=2}>2D</button><button class:active={dimension===3} aria-pressed={dimension===3} onclick={() => { stop(); dimension=3; }}>3D</button></div><button class="reset" onclick={() => dimension===3 ? threeD?.reset() : reset()}>Reset playground ↺</button></div></header>
   {#if dimension===3}<MatrixPlayground3D bind:this={threeD} />{:else}
   <div class="workspace">

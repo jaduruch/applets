@@ -1,15 +1,16 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { colorModels } from '#lib/color-models.ts';
   import ColorSpace from '#lib/components/ColorSpace.svelte';
   import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 </script>
 
-<svelte:head><title>Color spaces in 3D · RGB, HSL & OKLCH</title><meta name="description" content="Erkunde RGB als Würfel sowie HSL und OKLCH in Cylindrical coordinates. Drehe die 3D-Modelle und mische deine eigene Farbe." /></svelte:head>
+<svelte:head><title>Color spaces in 3D · RGB, HSL, OKLCH, HWB & HSV</title><meta name="description" content="Explore RGB, HSL, OKLCH, HWB and HSV as interactive 3D color models. Rotate the models and mix your own color." /></svelte:head>
 <main class="color-page">
-  <nav><a href={resolve('/')}>← All projects</a><ThemeToggle /></nav>
-  <header><span class="kicker">An interactive color lab</span><h1>Color has dimension.</h1><p>Three color spaces, three perspectives. Rotate the models and use the sliders to discover how coordinates become color.</p></header>
-  <div class="models">{#each ['RGB', 'HSL', 'OKLCH'] as model}<ColorSpace model={model as 'RGB' | 'HSL' | 'OKLCH'} />{/each}</div>
-  <footer>The points sample each coordinate space. The outlined point marks your selection. <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noreferrer">More about color models ↗</a></footer>
+  <nav><a href={resolve('/')}>← All applets</a><ThemeToggle /></nav>
+  <header><span class="kicker">An interactive color lab</span><h1>Color has dimension.</h1><p>Five color spaces, five perspectives. Rotate the models and use the sliders to discover how coordinates become color.</p></header>
+  <div class="models">{#each colorModels as model}<ColorSpace {model} />{/each}</div>
+  <footer>The points sample each coordinate space. OKLCH shows only colours inside the sRGB gamut. The outlined point marks your selection. <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noreferrer">More about color models ↗</a></footer>
 </main>
 
 <style>

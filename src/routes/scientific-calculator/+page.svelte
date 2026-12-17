@@ -154,9 +154,9 @@
 
 <svelte:window onkeydown={keyboard} />
 
-<svelte:head><title>Scientific calculator · Jana Ruch</title><meta name="description" content="A scientific calculator with trigonometry, logarithms, powers, factorials, parentheses, and degree and radian modes." /></svelte:head>
+<svelte:head><title>Scientific calculator · Interactive applets</title><meta name="description" content="A scientific calculator with trigonometry, logarithms, powers, factorials, parentheses, and degree and radian modes." /></svelte:head>
 <main class="calculator-page">
-  <nav><a href={resolve('/')}>← All projects</a><ThemeToggle /></nav>
+  <nav><a href={resolve('/')}>← All applets</a><ThemeToggle /></nav>
   <header><h1>Scientific calculator.</h1></header>
   <div class="layout">
     <section class="calculator" bind:this={calculator} aria-label="Scientific calculator">

@@ -8,10 +8,10 @@
     { label: 'B', name: 'Blue', color: '#5797ec', values: [0, 0, 0, 1, 1, 1, 0] }
   ];
 </script>
-<div class="theory-heading"><h2>From bars to LEDs</h2><InfoButton {expanded} controls="led-theory" label={expanded ? 'Hide LED theory' : 'Show LED theory'} onclick={() => expanded = !expanded} /></div>
+<div class="theory-heading"><h2>RGB LEDs and hue</h2><InfoButton {expanded} controls="led-theory" label={expanded ? 'Hide LED theory' : 'Show LED theory'} onclick={() => expanded = !expanded} /></div>
 <section id="led-theory" hidden={!expanded} aria-label="LED colour theory">
   <p>An RGB LED combines red, green and blue light. Changing the intensity of these three channels produces different colours. For sorting, a colour can be represented by a single number: its hue, H.</p>
-  <p>Hue runs around the colour wheel: red at 0°, yellow at 60°, green at 120°, cyan at 180°, blue at 240° and magenta at 300°. At 360° it returns to red. Bubble sort compares neighbouring hue values and swaps them when they are out of order, arranging the colours into a spectrum.</p>
+  <p>Hue runs around the colour wheel: red at 0°, yellow at 60°, green at 120°, cyan at 180°, blue at 240° and magenta at 300°. At 360° it returns to red. Each sorting algorithm orders the hue values from low to high, arranging the LEDs into a colour spectrum.</p>
   <figure>
     <svg viewBox="0 0 640 430" role="img" aria-labelledby="rgb-title rgb-description">
       <title id="rgb-title">How RGB channels compose the hue spectrum</title>
